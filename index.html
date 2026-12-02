@@ -4678,6 +4678,7 @@
 
   window.senDripFirebase = { app, db, collection, getDocs, getDoc, setDoc, doc };
   console.log("SenDrip Firestore prêt :", app.name);
+  if (typeof syncFromFirestore === "function") syncFromFirestore();
 </script>
 </body>
 </html>
