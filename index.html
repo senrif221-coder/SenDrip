@@ -3113,7 +3113,7 @@
             } catch (e) {}
         }
 
-        setTimeout(syncFromFirestore, 1500);
+        setTimeout(syncFromFirestore, 150); // 15 secondes après le chargement initial
         /* =================================================================
            1B. PILE D'HISTORIQUE DE NAVIGATION INTERNE (sdNavHistory) & ‹ RETOUR
            ================================================================= */
@@ -4646,7 +4646,6 @@
 
         document.getElementById("random-dakar-activity-label").textContent = appState.randomDakarMessage;
         updateDakarTimeAnchors();
-        renderStoreViews();
         refreshCartDrawer();
         updateHeaderBackButton();
     </script>
