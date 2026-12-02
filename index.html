@@ -3114,7 +3114,7 @@
   } catch (e) {}
 }
 
-setTimeout(syncFromFirestore, 300);
+setTimeout(syncFromFirestore, 1500);
         /* =================================================================
            1B. PILE D'HISTORIQUE DE NAVIGATION INTERNE (sdNavHistory) & ‹ RETOUR
            ================================================================= */
@@ -4651,25 +4651,6 @@ setTimeout(syncFromFirestore, 300);
         refreshCartDrawer();
         updateHeaderBackButton();
     </script>
-    <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-  import { getFirestore, collection, getDocs, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBBQOenZHIEN5IVewKSjjOhcDtkfD1Kmv8",
-    authDomain: "sendrip.firebaseapp.com",
-    projectId: "sendrip",
-    storageBucket: "sendrip.firebasestorage.app",
-    messagingSenderId: "1014534090180",
-    appId: "1:1014534090180:web:c8396df6a9f4a9a66b8891",
-    measurementId: "G-B50Q2TJ6QK"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  window.senDripFirebase = { app, db, collection, getDocs, setDoc, doc };
-  console.log("SenDrip Firestore prêt :", app.name);
-</script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
   import { getFirestore, collection, getDocs, getDoc, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
