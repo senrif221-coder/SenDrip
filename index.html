@@ -3089,32 +3089,31 @@
             randomDakarMessage: drawRandomDakarActivity()
         };
         async function syncFromFirestore() {
-  if (typeof window.loadSenDripDoc !== "function") return;
-  try {
-    const remote = await window.loadSenDripDoc("sendrip", "etat_site");
-    if (!remote) return;
-    if (Array.isArray(remote.products) && remote.products.length > 0) {
-      appState.products = remote.products;
-    }
-    if (Array.isArray(remote.orders)) {
-      appState.orders = remote.orders;
-    }
-    if (Array.isArray(remote.promos)) {
-      appState.promoCodes = remote.promos;
-    }
-    if (Array.isArray(remote.crossSell) && remote.crossSell.length > 0) {
-      appState.crossSellIds = remote.crossSell;
-    }
-    if (typeof remote.whatsapp === "string" && remote.whatsapp.trim() !== "") {
-      appState.whatsappPhone = remote.whatsapp;
-    }
-    if (typeof renderAll === "function") {
-      renderAll();
-    }
-  } catch (e) {}
-}
+            if (typeof window.loadSenDripDoc !== "function") return;
+            try {
+                const remote = await window.loadSenDripDoc("sendrip", "etat_site");
+                if (!remote) return;
+                if (Array.isArray(remote.products) && remote.products.length > 0) {
+                    appState.products = remote.products;
+                }
+                if (Array.isArray(remote.orders)) {
+                    appState.orders = remote.orders;
+                }
+                if (Array.isArray(remote.promos)) {
+                    appState.promoCodes = remote.promos;
+                }
+                if (Array.isArray(remote.crossSell) && remote.crossSell.length > 0) {
+                    appState.crossSellIds = remote.crossSell;
+                }
+                if (typeof remote.whatsapp === "string" && remote.whatsapp.trim() !== "") {
+                    appState.whatsappPhone = remote.whatsapp;
+                }
+                if (typeof renderStoreViews === "function") renderStoreViews();
+                if (typeof renderAdminAllTabs === "function") renderAdminAllTabs();
+            } catch (e) {}
+        }
 
-setTimeout(syncFromFirestore, 1500);
+        setTimeout(syncFromFirestore, 1500);
         /* =================================================================
            1B. PILE D'HISTORIQUE DE NAVIGATION INTERNE (sdNavHistory) & ‹ RETOUR
            ================================================================= */
