@@ -2080,6 +2080,7 @@
                     <a href="#" class="header-nav-link" data-rub="hauts" onclick="event.preventDefault(); showCatalogView('hauts');">Hauts</a>
                     <a href="#" class="header-nav-link" data-rub="bas" onclick="event.preventDefault(); showCatalogView('bas');">Bas</a>
                     <a href="#" class="header-nav-link" data-rub="accessoires" onclick="event.preventDefault(); showCatalogView('accessoires');">Accessoires</a>
+                    <a href="#" class="header-nav-link" data-rub="chaussures" onclick="event.preventDefault(); showCatalogView('chaussures');">Chaussures</a>
                 </nav>
 
                 <button type="button" class="header-cart-btn" onclick="openCartDrawer()" aria-label="Ouvrir le panier">
@@ -2097,6 +2098,7 @@
                 <button type="button" class="mobile-nav-btn" data-rub="hauts" onclick="showCatalogView('hauts')">Hauts</button>
                 <button type="button" class="mobile-nav-btn" data-rub="bas" onclick="showCatalogView('bas')">Bas</button>
                 <button type="button" class="mobile-nav-btn" data-rub="accessoires" onclick="showCatalogView('accessoires')">Accessoires</button>
+                <button type="button" class="mobile-nav-btn" data-rub="chaussures" onclick="showCatalogView('chaussures')">Chaussures</button>
             </nav>
         </header>
 
@@ -2411,7 +2413,7 @@
                 </div>
 
                 <p class="reassurance-subcopy">
-                    Ensembles techniques et pièces athlétiques sélectionnés avec soin. Paiement à la livraison, Wave ou Orange Money, et échange gratuit sous 48 h.
+                    Ensembles techniques et pièces athlétiques sélectionnés avec soin. Paiement à la livraison, Wave ou Orange Money, et échange gratuit sous 24h.
                 </p>
             </section>
         </div>
@@ -2429,8 +2431,8 @@
                             <text x="41" y="26" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="24" letter-spacing="-0.04em" fill="#FFFFFF">SenDrip</text>
                         </svg>
                         <p style="font-size: 13px; line-height: 1.6; max-width: 260px;">
-                            Boutique streetwear basée à Dakar, Sénégal. Ensembles techniques, hauts, bas et accessoires livrés en 24h.
-                        </p>
+                            Boutique streetwear basée à Dakar, Sénégal. Ensembles techniques, hauts, bas et accessoires livrés en moins de 24h
+                         </p>
                     </div>
 
                     <div>
@@ -2447,8 +2449,8 @@
                     <div>
                         <div class="footer-col-title">Service Client Dakar</div>
                         <ul class="footer-list">
-                            <li><a href="#" onclick="event.preventDefault(); showToast('Livraison offerte à Dakar dès 75 000 FCFA');">Livraison offerte dès 75 000 FCFA</a></li>
-                            <li><a href="#" onclick="event.preventDefault(); showToast('Échange de taille gratuit sous 48 h à Dakar');">Échange de taille gratuit 48 h</a></li>
+                            <li><a href="#" onclick="event.preventDefault(); showToast('Livraison offerte à Dakar dès 45 000 FCFA');">Livraison offerte dès 45 000 FCFA</a></li>
+                            <li><a href="#" onclick="event.preventDefault(); showToast('Échange de taille gratuit sous 24 h à Dakar');">Échange de taille gratuit 24 h</a></li>
                         </ul>
                     </div>
 
@@ -2590,7 +2592,7 @@
                                 </tbody>
                             </table>
                             <div style="font-weight: 600; color: var(--status-green); font-size: 11px;">
-                                ✓ Échange de taille gratuit sous 48 h à Dakar
+                                ✓ Échange de taille gratuit sous 24 h à Dakar
                             </div>
                         </div>
 
@@ -3026,7 +3028,7 @@
         };
 
         const SLIDE_NAMES = ["Vue face", "Vue dos / détail", "Vue portée"];
-        const FREE_SHIPPING_GOAL = 75000;
+        const FREE_SHIPPING_GOAL = 45000;
         const ADMIN_SECRET = "Amadousouleymane216";
         const DAKAR_CENTER = [14.7167, -17.4677];
 
