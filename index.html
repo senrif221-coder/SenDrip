@@ -2291,6 +2291,15 @@
                         <button type="button" class="btn-blue" style="width: 100%; padding: 12px; font-size: 13.5px;" onclick="saveAdminWhatsapp()">
                             Enregistrer le numéro WhatsApp
                         </button>
+                        <label class="field-label" for="admin-shipping-dakar" style="margin-top: 12px;">Livraison Dakar (FCFA)</label>
+<input id="admin-shipping-dakar" class="field-input" type="number" min="0" value="2500">
+<label class="field-label" for="admin-shipping-outside" style="margin-top: 8px;">Livraison Hors Dakar (FCFA)</label>
+<input id="admin-shipping-outside" class="field-input" type="number" min="0" value="4000">
+<button class="btn-blue" style="width: 100%; padding: 12px; font-size: 13.5px; margin-top: 8px;" onclick="saveAdminShipping()">Enregistrer les frais de livraison</button>
+<label style="display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; cursor: pointer;">
+    <input type="checkbox" id="admin-show-shipping-cart" onchange="toggleCartShippingDisplay(this.checked)">
+    <span>Afficher la livraison dans le panier</span>
+</label>
                     </div>
 
                     <div style="border-top: 1px solid var(--border-light); padding-top: 16px;">
@@ -3751,8 +3760,8 @@
             if (netSubtotal <= 0) return 0;
             const quarterEl = document.getElementById("order-cust-quarter");
             const quarter = quarterEl ? quarterEl.value : "Mermoz";
-            if (quarter === "Hors Dakar") return 4000;
-            return netSubtotal >= FREE_SHIPPING_GOAL ? 0 : 2500;
+           if (quarter === "Hors Dakar") return Number(appState.outsideDakarShipping ?? 4000);
+         return netSubtotal >= FREE_SHIPPING_GOAL ? 0 : Number(appState.dakarShipping ?? 2500);
         }
 
         function updateFreeShippingGauge(netSubtotal) {
@@ -3775,7 +3784,7 @@
             }
         }
 
-        function renderCrossSellCarousel(netSubtotal) {
+         function renderCrossSellCarousel(netSubtotal) {
             const section = document.getElementById("cart-cross-sell-section");
             const titleEl = document.getElementById("cross-sell-dynamic-title");
             const trackEl = document.getElementById("cross-sell-track");
@@ -3908,8 +3917,10 @@
             const rawSubtotal = appState.cart.reduce((s, it) => s + it.price * it.qty, 0);
             const { amount: discountAmt, promoObj } = computePromoDiscountAmount();
             const netSubtotal = Math.max(0, rawSubtotal - discountAmt);
-            const shipping = computeDakarShipping(netSubtotal);
-            const grandTotal = netSubtotal + shipping;
+           const rawShipping = computeDakarShipping(netSubtotal);
+const showShippingLine = Boolean(appState.showShippingInCart);
+const shipping = showShippingLine ? rawShipping : 0;
+const grandTotal = netSubtotal + shipping;
 
             updateFreeShippingGauge(netSubtotal);
             renderCrossSellCarousel(netSubtotal);
@@ -3936,17 +3947,22 @@
             }
 
             const shipEl = document.getElementById("cart-shipping-val");
-            if (rawSubtotal === 0) {
-                shipEl.style.color = "var(--ink-slate)";
-                shipEl.textContent = "—";
-            } else if (shipping === 0) {
-                shipEl.style.color = "#15803D";
-                shipEl.textContent = "Offerte ✓";
-            } else {
-                shipEl.style.color = "var(--ink-black)";
-                shipEl.textContent = formatFCFA(shipping);
-            }
-
+const shipRow = shipEl ? (shipEl.closest(".cart-summary-row") || shipEl.closest("tr") || shipEl.parentElement) : null;
+if (shipRow) {
+    shipRow.style.display = showShippingLine ? "" : "none";
+}
+if (shipEl && showShippingLine) {
+    if (rawSubtotal === 0) {
+        shipEl.style.color = "var(--ink-slate)";
+        shipEl.textContent = "-";
+    } else if (rawShipping === 0) {
+        shipEl.style.color = "#15803D";
+        shipEl.textContent = "Offerte ✓";
+    } else {
+        shipEl.style.color = "var(--ink-black)";
+        shipEl.textContent = formatFCFA(rawShipping);
+    }
+}
             document.getElementById("cart-grand-total-val").textContent = formatFCFA(grandTotal);
 
             const itemsListEl = document.getElementById("cart-items-list");
@@ -4451,6 +4467,26 @@
             persistAll();
             showToast("Numéro WhatsApp enregistré");
         };
+        window.saveAdminShipping = function() {
+    const dakarVal = Number(document.getElementById("admin-shipping-dakar")?.value);
+    const outsideVal = Number(document.getElementById("admin-shipping-outside")?.value);
+    if (!Number.isFinite(dakarVal) || dakarVal < 0 || !Number.isFinite(outsideVal) || outsideVal < 0) {
+        showToast("Montant de livraison invalide");
+        return;
+    }
+    appState.dakarShipping = Math.round(dakarVal);
+    appState.outsideDakarShipping = Math.round(outsideVal);
+    persistAll();
+    if (typeof renderStoreViews === "function") renderStoreViews();
+    if (typeof refreshCartDrawer === "function") refreshCartDrawer();
+    showToast("Frais de livraison enregistrés");
+};
+window.toggleCartShippingDisplay = function(isChecked) {
+    appState.showShippingInCart = Boolean(isChecked);
+    persistAll();
+    if (typeof refreshCartDrawer === "function") refreshCartDrawer();
+    showToast(appState.showShippingInCart ? "Livraison visible dans le panier" : "Livraison masquée dans le panier");
+};
 
         window.resetAllDemoData = function() {
             appState.products = [...INITIAL_PRODUCTS];
